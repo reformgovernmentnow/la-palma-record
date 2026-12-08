@@ -392,7 +392,8 @@
 // hardcoded, since a static number would silently go stale within a
 // week and undermine a site built on precision. Recomputes on every
 // page load. Replaces the whole sentence (not just the number) so the
-// grammar stays correct both before and after Election Day.
+// grammar stays correct both before and after Election Day. After
+// Election Day the line simply shows the current date.
 (function () {
   var el = document.getElementById('electionCountdownLine');
   if (!el) return;
@@ -401,7 +402,7 @@
   var daysRemaining = (ELECTION_DAY - now) / (1000 * 60 * 60 * 24);
 
   if (daysRemaining <= 0) {
-    el.textContent = 'The record continues after Election Day, November 3, 2026.';
+    el.textContent = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Los_Angeles' });
     return;
   }
 
